@@ -1,0 +1,30 @@
+---
+description: Pull request review checklist and guidelines
+globs: 
+alwaysApply: true
+---
+
+# PR Review Guidelines
+
+When reviewing pull requests, check the following:
+
+## Code Quality
+- No undefined functions or variables referenced
+- Proper error handling (no silent catches, no swallowed promises)
+- Consistent code style with the rest of the codebase
+- `const` over `let`/`var` where possible
+
+## Security
+- No hardcoded secrets, tokens, or credentials
+- No user input passed unsanitized to shell commands or queries
+- Dependencies are from trusted sources
+
+## Async Patterns
+- Promises are properly awaited or returned
+- `try/catch` blocks actually cover async operations (not just sync wrappers)
+- Timeouts on network requests to prevent hangs
+
+## Review Output
+- Use pending review workflow: create review, add line comments, then submit
+- Group related comments into a single review (avoid spamming notifications)
+- Use severity prefixes: **Bug:**, **Security:**, **Style:**, **Nitpick:**, **Improvement:**

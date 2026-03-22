@@ -1,0 +1,17 @@
+{
+  "name": "review-pr",
+  "description": "Run an automated code review on a pull request",
+  "steps": [
+    "Fetch the PR diff using the GitHub MCP tool (pull_request_read, method: get_diff)",
+    "Analyze all changed files for bugs, security issues, style problems, and improvements",
+    "Create a pending review on the PR",
+    "Add line-level comments for each finding with severity prefix",
+    "Submit the review with appropriate event (COMMENT, REQUEST_CHANGES, or APPROVE)",
+    "Summarize all findings to the user"
+  ],
+  "parameters": {
+    "owner": "Repository owner (e.g. 'ductuyen2511')",
+    "repo": "Repository name (e.g. 'cucumber-js')",
+    "pr_number": "Pull request number (e.g. 28)"
+  }
+}

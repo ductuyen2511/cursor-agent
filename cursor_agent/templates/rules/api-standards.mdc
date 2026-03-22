@@ -1,0 +1,37 @@
+---
+description: API helper and HTTP request coding standards
+globs: "**/utils/**/*.js,**/api/**/*.js,**/helpers/**/*.js"
+alwaysApply: false
+---
+
+# API Request Standards
+
+## Error Handling
+
+- Always use `async/await` with proper `try/catch` for HTTP requests.
+- Never swallow errors silently with `console.log` — re-throw after logging.
+- Include the original error as `cause` when wrapping:
+
+```javascript
+// BAD
+catch (err) {
+  console.log('Error:', err);
+}
+
+// GOOD
+catch (err) {
+  console.error('Request failed:', err);
+  throw new Error('GET request failed', { cause: err });
+}
+```
+
+## Promise-Based Wrappers
+
+- Always add a `timeout` option to prevent indefinite hangs.
+- Return a consistent response shape: `{ status, body }`.
+
+## Style
+
+- Use `const` for variables that are never reassigned (especially `options` objects).
+- End files with a trailing newline.
+- Prefer named exports over default exports for utility modules.

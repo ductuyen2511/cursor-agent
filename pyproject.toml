@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cursor-agent"
+version = "0.1.0"
+description = "Standalone AI Agent with Rules, Skills, Commands and MCP server for Cursor IDE"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "click>=8.1",
+    "mcp>=1.0",
+    "gitpython>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+cursor-agent = "cursor_agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cursor_agent*"]
+
+[tool.setuptools.package-data]
+cursor_agent = ["templates/**/*"]

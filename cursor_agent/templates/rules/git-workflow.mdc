@@ -1,0 +1,44 @@
+---
+description: Git branch naming and commit message conventions
+globs: 
+alwaysApply: true
+---
+
+# Git Workflow Conventions
+
+## Branch Naming
+
+Use kebab-case with a type prefix:
+
+- `feature/add-login-page`
+- `fix/null-pointer-in-parser`
+- `refactor/extract-api-helper`
+- `docs/update-readme`
+
+## Commit Messages
+
+Follow conventional format:
+
+```
+<type>: <short summary>
+
+<optional body explaining the "why">
+```
+
+Types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `style`
+
+### Examples
+
+```
+feat: Add GET and POST functions to api_request_helper
+
+Add missing isJsonType and REQUEST helper functions that were
+referenced but never defined, and add new GET and POST methods
+to complement the existing DELETE function.
+```
+
+## Rules
+
+- Never force-push to `main` or `master`.
+- Never commit secrets (`.env`, credentials, tokens).
+- One logical change per commit — don't mix features with refactors.
